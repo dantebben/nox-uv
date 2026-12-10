@@ -18,6 +18,18 @@ def test_run_uv_nox() -> None:
     assert a.returncode == 0
 
 
+def test_uv_options() -> None:
+    result = subprocess.run(
+        ["uv", "run", "python", "-m", "nox", "-f", "options_noxfile.py"],
+        cwd=TESTING_FOLDER,
+        env={**os.environ, "UV_PROJECT_ENVIRONMENT": str(TESTING_FOLDER / ".venv")},
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+
+
 def test_venv_backend_uv_no_errors() -> None:
     """Using the 'uv' backend with uv-specific parameters succeeds without errors."""
     a = subprocess.run(

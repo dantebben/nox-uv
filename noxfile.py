@@ -1,10 +1,15 @@
-from nox import Session, options, parametrize
+import nox
+from nox import Session, parametrize
 
+import nox_uv
 from nox_uv import session
 
-options.error_on_external_run = True
-options.default_venv_backend = "uv"
-options.sessions = ["lint", "type_check", "test", "pyproject_fmt_check"]
+nox.options.error_on_external_run = True
+nox.options.default_venv_backend = "uv"
+nox.options.reuse_venv = "yes"
+nox.options.sessions = ["lint", "type_check", "test", "pyproject_fmt_check"]
+
+nox_uv.options.uv_quiet = True
 
 
 @session(

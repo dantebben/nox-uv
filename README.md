@@ -51,7 +51,7 @@ lint = [
 
 Within, your `noxfile.py`:
 
-1. Import `session` from `nox_uv`.
+1. Use `nox_uv.session` in place of `nox.session`.
 2. Set `venv_backend` to `"uv"`. This can be done globally using
    `options.default_venv_backend = "uv"`.
 3. Use the new [`uv_*` parameters](#added-parameters) to `session` to control which dependencies
@@ -64,9 +64,14 @@ Within, your `noxfile.py`:
 
 ```py
 from nox import Session, options
+
+import nox_uv
 from nox_uv import session
 
 options.default_venv_backend = "uv"
+
+# Optionally configure nov_uv defaults.
+nox_uv.options.uv_quiet = True
 
 
 @session(
@@ -77,7 +82,7 @@ def test(s: Session) -> None:
     s.run("python", "-m", "pytest")
 
 
-@session(uv_groups=["type_check"])
+@session(uv_groups=["type_check", "test", "nox"])
 def type_check(s: Session) -> None:
     s.run("mypy", "src")
 
@@ -93,7 +98,12 @@ def lint(s: Session) -> None:
 
 > [!NOTE]
 > The `default_groups` defined in `pyproject.toml` are _not_ installed by default. The
-> user must explicitly list the desired groups in the `uv_groups` parameter.
+> desired groups can be listed in the `uv_groups` parameter or in `nox_uv.options.uv_groups`.
+
+> [!NOTE]
+> Set any [`uv_*` parameter](#added-parameters) on `nox_uv.options` to give uv-backed
+> sessions a shared default. Explicit session arguments take precedence, including
+> `False` and empty lists.
 
 ### Added parameters
 
